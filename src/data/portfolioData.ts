@@ -40,24 +40,21 @@ export const ABOUT_PORTRAIT_IMAGE =
   '/assets/aistudio/IMG_20250208_205628_0047_d2f1aaae.jpg';
 
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
+  { id: 'top', label: 'Home' },
+  { id: 'work', label: 'Work' },
   { id: 'about', label: 'About' },
   { id: 'services', label: 'Services' },
-  { id: 'portfolio', label: 'Portfolio' },
   { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
+  { id: 'journey', label: 'Journey' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
 export const PORTFOLIO_FILTERS = [
-  { id: 'all', label: 'All Projects' },
-  { id: 'Graphic Design', label: 'Graphic Design' },
-  { id: 'Social Media Graphics', label: 'Social Media Graphics' },
-  { id: 'Business Card Design', label: 'Business Card Design' },
-  { id: 'Poster & Flyer Design', label: 'Poster & Flyer Design' },
-  { id: 'Banner Design', label: 'Banner Design' },
-  { id: 'Promotional Graphics', label: 'Promotional Graphics' },
-  { id: 'Digital Marketing', label: 'Digital Marketing' },
+  { id: 'all', label: 'All work' },
+  { id: 'Social Media Graphics', label: 'Social media' },
+  { id: 'Poster & Flyer Design', label: 'Posters and flyers' },
+  { id: 'Business Card Design', label: 'Business cards' },
+  { id: 'Promotional Graphics', label: 'Promotional' },
 ] as const;
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -321,44 +318,45 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
   },
 ];
 
+/* icon values are lucide-react component keys, mapped in ServicesSection */
 export const GRAPHIC_DESIGN_SERVICES: ServiceItem[] = [
   {
-    title: 'Social Media Graphics',
+    title: 'Social media graphics',
     description: 'Creative and engaging visual designs for social media platforms.',
-    icon: 'grid_view',
+    icon: 'layout-grid',
   },
   {
-    title: 'Poster & Flyer Design',
-    description: 'Attractive promotional posters and flyers.',
-    icon: 'article',
+    title: 'Poster and flyer design',
+    description: 'Attractive promotional posters and flyers, print-ready.',
+    icon: 'file-text',
   },
   {
-    title: 'Banner Design',
+    title: 'Banner design',
     description: 'Professional digital banners for different platforms.',
-    icon: 'view_carousel',
+    icon: 'panel-top',
   },
   {
-    title: 'Promotional Graphics',
-    description: 'Eye-catching promotional visual content for products and services.',
-    icon: 'auto_awesome',
+    title: 'Promotional graphics',
+    description: 'Eye-catching promotional visuals for products and services.',
+    icon: 'badge-percent',
   },
 ];
 
 export const DIGITAL_MARKETING_SERVICES: ServiceItem[] = [
   {
-    title: 'Social Media Marketing',
+    title: 'Social media marketing',
     description: 'Helping businesses improve their social media presence.',
-    icon: 'share',
+    icon: 'share-2',
   },
   {
-    title: 'Facebook Page Management',
+    title: 'Facebook page management',
     description: 'Managing and maintaining professional Facebook pages.',
-    icon: 'thumb_up',
+    icon: 'thumbs-up',
   },
   {
-    title: 'Digital Content Creation',
+    title: 'Digital content creation',
     description: 'Creating engaging content for digital platforms.',
-    icon: 'edit_note',
+    icon: 'pen-line',
   },
   {
     title: 'Basic SEO',
@@ -368,18 +366,18 @@ export const DIGITAL_MARKETING_SERVICES: ServiceItem[] = [
 ];
 
 export const GRAPHIC_DESIGN_SKILLS = [
-  'Visual Composition',
+  'Visual composition',
   'Typography',
-  'Color Theory',
-  'Layout Design',
-  'Creative Design',
-  'Social Media Design',
+  'Color theory',
+  'Layout design',
+  'Creative design',
+  'Social media design',
 ];
 
 export const DIGITAL_MARKETING_SKILLS = [
-  'Social Media Marketing',
-  'Facebook Page Management',
-  'Digital Content Creation',
+  'Social media marketing',
+  'Facebook page management',
+  'Digital content creation',
   'Basic SEO',
 ];
 
@@ -420,3 +418,44 @@ export const SOCIAL_LINKS: SocialLink[] = [
 ];
 
 export const CONTACT_EMAIL = 'nazninhasan2004@gmail.com';
+
+/* TODO: point at the real CV file (convention: public/resume.pdf) */
+export const RESUME_URL = '#';
+
+export const TOOLS = ['Adobe Photoshop', 'Adobe Illustrator', 'Figma'];
+
+/*
+ * TODO: replace placeholder values with real numbers before publishing.
+ * Only "12 Portfolio pieces" is derived from this site's own data.
+ */
+export const STATS = [
+  { value: '2+', label: 'Years of design experience' },
+  { value: '50+', label: 'Projects completed' },
+  { value: '30+', label: 'Happy clients' },
+  { value: '12', label: 'Portfolio pieces' },
+] as const;
+
+export interface JourneyEntry {
+  when: string;
+  title: string;
+  org?: string;
+  description: string;
+  isCurrent?: boolean;
+}
+
+export const JOURNEY_ENTRIES: JourneyEntry[] = [
+  {
+    when: 'Now, open to opportunities',
+    title: 'Graphic designer and digital marketer',
+    description:
+      'Seeking full-time roles and freelance projects in graphic design and digital marketing — Dhaka or remote.',
+    isCurrent: true,
+  },
+  {
+    when: 'Education, honours',
+    title: 'Islamic History and Culture',
+    org: 'Chuadanga Government College',
+    description:
+      'Studying history and culture deepens my appreciation for visual heritage, narrative context, and meaningful human communication.',
+  },
+];

@@ -1,46 +1,45 @@
-import { WORKFLOW_STEPS } from '../data/portfolioData';
+import { JOURNEY_ENTRIES, WORKFLOW_STEPS } from '../data/portfolioData';
 
-export function EducationSection() {
+export function JourneySection() {
   return (
-    <section id="education" className="py-section-lg bg-primary-soft/60 border-b border-outline">
-      <div className="max-w-7xl mx-auto px-gutter-lg md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
-        <div className="lg:col-span-5 flex flex-col gap-gutter-sm">
-          <span className="font-label text-label-sm uppercase tracking-widest text-accent-ink">
-            Academic Foundation
-          </span>
-          <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">
-            My Educational Background
+    <section id="journey" className="py-16 lg:py-24 border-t border-line">
+      <div className="w-[min(1200px,calc(100%-48px))] mx-auto">
+        <div className="max-w-3xl mb-12">
+          <h2 className="font-display font-medium text-4xl leading-[1.12] m-0 mb-3">
+            My journey
           </h2>
-          <p className="font-body text-body-md text-on-surface-muted max-w-md text-pretty">
-            Studying history and culture deepens my appreciation for visual heritage, narrative context, and meaningful human communication.
+          <p className="text-ink-2 m-0 max-w-xl">
+            Education first, design always. Add experience entries here as roles and
+            freelance work grow.
           </p>
         </div>
 
-        <div className="lg:col-span-7">
-          <div className="relative pl-8 border-l border-outline-strong">
-            <span
-              className="absolute -left-2 top-2 w-4 h-4 rounded-full bg-primary border-4 border-background"
-              aria-hidden="true"
-            />
-            <article className="bg-surface border border-outline rounded-xl p-gutter-xl flex flex-col gap-gutter-md">
-              <div className="flex flex-wrap items-center justify-between gap-gutter-sm">
-                <span className="px-3 py-1 rounded-full bg-blush-rose text-on-blush-rose font-label text-label-md">
-                  Honours
-                </span>
-                <span className="material-symbols-outlined text-2xl text-on-surface-muted" aria-hidden="true">
-                  menu_book
-                </span>
-              </div>
-              <div className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-headline-md text-on-surface">
-                  Islamic History and Culture
-                </h3>
-                <p className="font-body text-body-lg text-on-surface-muted">
-                  Chuadanga Government College
-                </p>
-              </div>
+        <div className="max-w-[44rem] pl-8 border-l border-line-strong">
+          {JOURNEY_ENTRIES.map((entry) => (
+            <article
+              key={entry.title}
+              className="relative bg-card border border-line rounded-card p-6 sm:p-7 mb-5"
+            >
+              <span
+                aria-hidden="true"
+                className={`absolute -left-[37px] top-8 w-2.5 h-2.5 rounded-full border-2 ${
+                  entry.isCurrent
+                    ? 'bg-accent border-accent'
+                    : 'bg-card border-ink-3'
+                }`}
+              />
+              <p
+                className={`text-sm font-semibold m-0 tabular-nums ${
+                  entry.isCurrent ? 'text-accent' : 'text-ink-3'
+                }`}
+              >
+                {entry.when}
+              </p>
+              <h3 className="font-display font-medium text-[22px] mt-1 mb-1">{entry.title}</h3>
+              {entry.org && <p className="font-semibold text-ink m-0">{entry.org}</p>}
+              <p className="text-ink-2 m-0">{entry.description}</p>
             </article>
-          </div>
+          ))}
         </div>
       </div>
     </section>
@@ -49,34 +48,25 @@ export function EducationSection() {
 
 export function WorkflowSection() {
   return (
-    <section id="workflow" className="py-section-lg border-b border-outline">
-      <div className="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
-        <div className="flex flex-col gap-gutter-sm">
-          <span className="font-label text-label-sm uppercase tracking-widest text-accent-ink">
-            How I Work
-          </span>
-          <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background">
-            My Creative Workflow
+    <section id="workflow" className="py-16 lg:py-24 bg-raised border-t border-line">
+      <div className="w-[min(1200px,calc(100%-48px))] mx-auto">
+        <div className="max-w-3xl mb-12">
+          <h2 className="font-display font-medium text-4xl leading-[1.12] m-0 mb-3">
+            How I work
           </h2>
+          <p className="text-ink-2 m-0 max-w-xl">
+            A simple, reliable process — from first brief to polished, print- or feed-ready
+            files.
+          </p>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8">
           {WORKFLOW_STEPS.map((step) => (
-            <article
-              key={step.number}
-              className="bg-surface border border-outline rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-lg"
-            >
-              <span className="font-label text-label-sm text-accent-ink tabular-nums">
+            <article key={step.number}>
+              <span className="font-display font-medium text-[15px] text-ink-3 tabular-nums">
                 {step.number}
               </span>
-              <div className="flex flex-col gap-gutter-xs">
-                <h3 className="font-headline text-headline-sm text-on-surface">
-                  {step.title}
-                </h3>
-                <p className="font-body text-body-sm text-on-surface-muted text-pretty">
-                  {step.description}
-                </p>
-              </div>
+              <h3 className="font-display font-medium text-[19px] mt-2 mb-1">{step.title}</h3>
+              <p className="text-ink-2 text-[15px] m-0">{step.description}</p>
             </article>
           ))}
         </div>

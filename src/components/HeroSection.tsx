@@ -1,110 +1,60 @@
-import { HERO_IMAGE } from '../data/portfolioData';
-import { SafeImage } from './SafeImage';
+import { ArrowDown, Mail } from 'lucide-react';
+
+const SHEET_BASE =
+  'absolute bg-white p-3 border-2 border-ink shadow-[0_24px_48px_-24px_rgba(31,27,22,0.35)]';
 
 export function HeroSection() {
   return (
-    <section id="home" className="pt-section-sm pb-section-lg md:pt-20 md:pb-28 border-b border-outline">
-      <div className="max-w-7xl mx-auto px-gutter-lg md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-12 items-center">
-        <div className="lg:col-span-7 flex flex-col items-start gap-gutter-lg">
-          <div className="flex flex-wrap items-center gap-gutter-sm">
-            <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-primary-soft text-on-primary-soft font-label text-label-md whitespace-nowrap shrink-0">
-              <span className="material-symbols-outlined text-base" aria-hidden="true">
-                bolt
-              </span>
-              <span>Open to Opportunities</span>
-            </span>
-
-            <span className="inline-flex items-center gap-gutter-xs px-3.5 py-1.5 rounded-full bg-surface border border-outline text-on-surface-muted font-label text-label-md whitespace-nowrap shrink-0">
-              <span className="material-symbols-outlined text-base text-on-surface" aria-hidden="true">
-                location_on
-              </span>
-              <span>Dhaka, Bangladesh</span>
-            </span>
-          </div>
-
-          <div className="flex flex-col gap-gutter-sm">
-            <p className="font-label text-label-sm uppercase tracking-widest text-accent-ink">
-              HELLO, I&apos;M
-            </p>
-            <h1 className="font-display text-display-xl-mobile md:text-display-xl text-on-background text-balance tracking-tight">
-              NAZNIN HASAN TITHY
-            </h1>
-            <p className="font-headline text-headline-sm text-on-surface-muted uppercase tracking-wide">
-              GRAPHIC DESIGNER &amp; DIGITAL MARKETER
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-gutter-sm max-w-prose">
-            <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-on-background text-balance">
-              Creative Designs. Smart Ideas. Digital Experiences.
-            </h2>
-            <p className="font-body text-body-lg text-on-surface-muted text-pretty">
-              I transform ideas into engaging visual experiences through graphic design and digital marketing.
-            </p>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
-            <a
-              href="#portfolio"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change hover:bg-primary-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0"
-            >
-              <span>Explore My Work</span>
-              <span className="material-symbols-outlined text-lg" aria-hidden="true">
-                arrow_downward
-              </span>
-            </a>
-
+    <section className="border-b border-line">
+      <div className="w-[min(1200px,calc(100%-48px))] mx-auto grid lg:grid-cols-[1.05fr_0.95fr] gap-16 items-center py-16 lg:py-24">
+        <div>
+          <span className="inline-block bg-accent text-white font-display font-semibold text-lg px-4 py-2 rounded-tag -rotate-2 mb-8 shadow-[0_10px_24px_-12px_rgba(31,27,22,0.45)]">
+            Naznin Hasan Tithy
+          </span>
+          <h1 className="font-display font-semibold text-[42px] leading-[1.04] sm:text-6xl lg:text-[72px] m-0 mb-6 max-w-[14ch] text-balance">
+            Graphic <span className="text-accent">designer</span> and digital marketer
+          </h1>
+          <p className="text-lg leading-relaxed text-ink-2 max-w-xl m-0 mb-8">
+            I turn briefs into posters, social graphics and campaign visuals people stop
+            scrolling for — designed in Dhaka, delivered for brands everywhere.
+          </p>
+          <div className="flex flex-wrap gap-3 mb-5">
             <a
               href="#contact"
-              className="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded-full bg-surface text-on-surface border border-outline-strong font-label text-label-lg transition-colors duration-state-change hover:border-ink hover:bg-surface-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2 h-12 px-5 rounded-control bg-accent text-white font-semibold hover:bg-accent-hover active:scale-[0.98] transition-[background-color,transform] duration-200"
             >
-              <span>Let&apos;s Connect</span>
+              <Mail size={18} strokeWidth={1.5} aria-hidden="true" />
+              Hire me
+            </a>
+            <a
+              href="#work"
+              className="inline-flex items-center gap-2 h-12 px-5 rounded-control bg-card border border-line-strong font-semibold hover:bg-raised active:scale-[0.98] transition-[background-color,transform] duration-200"
+            >
+              <ArrowDown size={18} strokeWidth={1.5} aria-hidden="true" />
+              See selected work
             </a>
           </div>
+          <p className="flex items-center gap-2 text-[15px] font-medium text-ink-2 m-0">
+            <span className="w-2 h-2 rounded-full bg-accent flex-none" aria-hidden="true" />
+            Open to full-time roles and freelance projects
+          </p>
         </div>
 
-        <div className="lg:col-span-5 relative">
-          <div
-            className="hidden sm:block absolute -top-4 -right-4 w-40 h-40 rounded-full bg-primary/45 pointer-events-none"
-            aria-hidden="true"
-          />
-          <div
-            className="hidden sm:block absolute -bottom-4 -left-4 w-28 h-28 rounded-xl bg-primary-soft border border-primary/40 pointer-events-none"
-            aria-hidden="true"
-          />
-          <div className="relative bg-surface border border-outline rounded-xl p-gutter-md shadow-sm">
-            <div className="relative overflow-hidden rounded-lg bg-surface-muted aspect-[4/3]">
-              <SafeImage
-                src={HERO_IMAGE}
-                alt="Editorial graphic design studio composition with posters, typography cards, and color swatches"
-                className="w-full h-full object-cover"
-                fallbackTitle="Editorial & Digital Craft"
-                fallbackSubtitle="Visual Direction Studio"
-              />
-            </div>
-
-            <div className="pt-gutter-md flex items-center justify-between gap-gutter-sm">
-              <div className="flex flex-col">
-                <span className="font-label text-label-sm uppercase text-on-surface-muted">
-                  Visual Direction
-                </span>
-                <span className="font-headline text-headline-sm text-on-surface">
-                  Editorial &amp; Digital Craft
-                </span>
-              </div>
-              <div className="flex items-center gap-gutter-xs shrink-0">
-                <span className="px-2.5 py-1 rounded-full bg-surface-muted border border-outline font-label text-label-sm text-on-surface">
-                  Ps
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-blush-rose font-label text-label-sm text-on-blush-rose">
-                  Ai
-                </span>
-                <span className="px-2.5 py-1 rounded-full bg-primary-soft font-label text-label-sm text-on-primary-soft">
-                  Figma
-                </span>
-              </div>
-            </div>
-          </div>
+        <div className="relative min-h-[340px] sm:min-h-[400px] lg:min-h-[440px]" aria-label="Printed portfolio pieces">
+          <figure className={`${SHEET_BASE} w-[62%] h-[78%] right-0 top-0 rotate-3 m-0`}>
+            <img
+              src="/assets/aistudio/lux_presentstion-01_11e5d7b2.jpg"
+              alt="Lux body wash social media post design"
+              className="w-full h-full object-cover"
+            />
+          </figure>
+          <figure className={`${SHEET_BASE} w-[66%] h-[82%] left-0 top-[12%] -rotate-2 m-0`}>
+            <img
+              src="/assets/aistudio/Flyer_5-01_1a53073f.jpg"
+              alt="Explore The World travel flyer design"
+              className="w-full h-full object-cover object-top"
+            />
+          </figure>
         </div>
       </div>
     </section>
