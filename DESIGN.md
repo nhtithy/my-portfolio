@@ -14,6 +14,12 @@ Colour lives in the portfolio images; the chrome around them stays quiet.
 - **Radii:** `rounded-tag` 8px · `rounded-control` 10px · `rounded-card` 16px · `rounded-panel` 20px (nested: inner = outer − padding)
 - **Icons:** lucide-react, 18px, stroke 1.5, secondary text colour
 
+## Logo
+
+Crop-mark monogram (`src/components/Logo.tsx`, favicon in `public/favicon.svg`):
+NT in ink inside four ember print crop-mark corners, paired with the name wordmark.
+Same print-shop language as the signature detail below.
+
 ## Signature detail
 
 Printed-sheet frames: 2px ink border, white padding, slight rotation, captioned

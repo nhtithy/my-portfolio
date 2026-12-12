@@ -14,7 +14,7 @@ export function AboutSection() {
             fallbackSubtitle="Dhaka, Bangladesh"
           />
           <figcaption className="text-center text-sm text-ink-3 pt-2">
-            Naznin Hasan Tithy, Dhaka, Bangladesh
+            Naznin Hasan Tithy, Mirpur 11, Dhaka, Bangladesh
           </figcaption>
         </figure>
 
@@ -31,10 +31,11 @@ export function AboutSection() {
             page system, I focus on clarity, balance and purposeful storytelling.
           </p>
           <p className="text-ink-2 max-w-xl m-0">
-            Off the design desk, I study{' '}
+            Off the design desk, I'm a third-year Honours student in{' '}
             <strong className="text-ink font-semibold">Islamic History and Culture</strong>{' '}
             — visual heritage and narrative context that deepens how I think about meaning,
-            symbolism and audience.
+            symbolism and audience. I also gained project experience as a data annotator
+            on the Nimbus Project.
           </p>
           <div className="flex flex-wrap gap-2 mt-6" aria-label="Main design tools">
             {TOOLS.map((tool) => (

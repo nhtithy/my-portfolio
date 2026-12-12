@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { NAV_ITEMS, RESUME_URL } from '../data/portfolioData';
+import { LogoMark } from './Logo';
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
@@ -9,12 +10,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 bg-bg border-b border-line">
       <div className="w-[min(1200px,calc(100%-48px))] mx-auto flex items-center gap-6 h-16 relative">
         <a href="#top" className="flex items-center gap-3 mr-auto" aria-label="Naznin Hasan Tithy — home">
-          <span
-            aria-hidden="true"
-            className="w-9 h-9 rounded-tag bg-accent text-white grid place-items-center font-display font-semibold text-[15px]"
-          >
-            NT
-          </span>
+          <LogoMark size={40} />
           <span className="hidden sm:block font-display font-semibold text-[17px] leading-tight">
             Naznin Hasan Tithy
             <small className="block font-body font-normal text-[13px] text-ink-2">
@@ -46,7 +42,7 @@ export function Navbar() {
 
         <a
           href={RESUME_URL}
-          aria-label="Download résumé (placeholder link)"
+          aria-label="Download résumé (PDF)"
           className="inline-flex items-center gap-2 h-9 px-4 rounded-control bg-accent text-white font-semibold text-[15px] hover:bg-accent-hover active:scale-[0.98] transition-[background-color,transform] duration-200"
         >
           <Download size={18} strokeWidth={1.5} aria-hidden="true" />

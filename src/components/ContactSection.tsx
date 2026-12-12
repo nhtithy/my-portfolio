@@ -22,7 +22,7 @@ export function ContactSection() {
           </a>
           <a
             href={RESUME_URL}
-            aria-label="Download résumé (placeholder link)"
+            aria-label="Download résumé (PDF)"
             className="inline-flex items-center gap-2 h-12 px-5 rounded-control border border-[rgba(239,233,222,0.35)] text-dark-text font-semibold hover:border-dark-text active:scale-[0.98] transition-[border-color,transform] duration-200"
           >
             <Download size={18} strokeWidth={1.5} aria-hidden="true" />

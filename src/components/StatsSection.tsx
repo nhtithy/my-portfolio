@@ -1,9 +1,8 @@
 import { STATS } from '../data/portfolioData';
 
-/* Placeholder values — see STATS in src/data/portfolioData.ts */
 export function StatsSection() {
   return (
-    <section aria-label="Design experience statistics (placeholder values)">
+    <section aria-label="Experience and education statistics">
       <div className="w-[min(1200px,calc(100%-48px))] mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 py-10">
         {STATS.map((stat) => (
           <div key={stat.label}>
