@@ -1,0 +1,54 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/rendercv/rendercv/refs/tags/v2.8/schema.json
+# Source of truth for public/resume.pdf — edit this file and re-render:
+# rendercv render cv/Naznin_Hasan_Tithy_CV.yaml -pdf ../public/resume.pdf
+# Built from Naznin_Hasan_Tithy_Master_CV.docx + Naznin_Hasan_Tithy_Resume.docx.
+# Education dates were not provided in either source and are intentionally omitted.
+cv:
+  name: Naznin Hasan Tithy
+  headline: Graphic Designer & Digital Marketer
+  location: Mirpur 11, Dhaka, Bangladesh
+  email: nazninhasan2004@gmail.com
+  phone: "+880 1933-464025"
+  sections:
+    summary:
+      - Motivated and adaptable early-career professional with academic studies in Islamic History and Culture and practical exposure to data annotation through the Nimbus Project. Developing capabilities in graphic design and digital marketing, with working knowledge of Figma, Adobe Photoshop, and Adobe Illustrator. Interested in contributing to detail-oriented digital projects while continuing to build skills across data annotation, visual communication, and online marketing.
+    experience:
+      - company: Nimbus Project
+        position: Data Annotator
+        summary: Project-based experience — 1 month.
+        highlights:
+          - Contributed to data annotation tasks as part of the Nimbus Project.
+          - Applied attention to detail and consistency while working with structured task requirements.
+          - Built initial practical experience in a digital project workflow.
+    education:
+      - institution: Chuadanga Government College
+        area: Islamic History and Culture
+        degree: Bachelor of Honours
+        highlights:
+          - Third-year student, ongoing
+      - institution: Chuadanga Government College
+        area: Pre-university
+        degree: Higher Secondary Certificate (HSC)
+        highlights:
+          - GPA 4.75
+      - institution: Jhinuk Secondary Girls High School
+        area: Secondary school
+        degree: Secondary School Certificate (SSC)
+        highlights:
+          - GPA 4.39
+    skills:
+      - label: Design
+        details: Graphic Design, Figma, Adobe Photoshop, Adobe Illustrator
+      - label: Data
+        details: Data Annotation
+      - label: Marketing
+        details: Digital Marketing
+      - label: Professional
+        details: Attention to Detail, Willingness to Learn, Visual Communication
+    languages:
+      - Bangla (native)
+      - English
+design:
+  theme: opal
+  page:
+    size: a4

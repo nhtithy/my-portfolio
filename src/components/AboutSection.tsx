@@ -1,90 +1,52 @@
-import { ABOUT_PORTRAIT_IMAGE } from '../data/portfolioData';
+import { ABOUT_PORTRAIT_IMAGE, TOOLS } from '../data/portfolioData';
 import { SafeImage } from './SafeImage';
 
 export function AboutSection() {
   return (
-    <section id="about" className="py-section-lg border-b border-outline">
-      <div className="max-w-7xl mx-auto px-gutter-lg md:px-12 grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl lg:gap-16 items-start">
-        <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-          <div className="bg-surface border border-outline rounded-xl p-gutter-md">
-            <div className="overflow-hidden rounded-lg bg-surface-muted aspect-[3/4]">
-              <SafeImage
-                src={ABOUT_PORTRAIT_IMAGE}
-                alt="Portrait of Naznin Hasan Tithy"
-                className="w-full h-full object-cover"
-                fallbackTitle="Naznin Hasan Tithy"
-                fallbackSubtitle="Dhaka, Bangladesh"
-              />
-            </div>
-            <div className="pt-gutter-md flex items-center justify-between gap-gutter-sm">
-              <span className="font-label text-label-sm text-on-surface-muted">
-                NAZNIN HASAN TITHY · DHAKA, BD
-              </span>
-              <span className="material-symbols-outlined text-base text-accent-ink" aria-hidden="true">
-                photo_camera
-              </span>
-            </div>
-          </div>
-        </div>
+    <section id="about" className="py-16 lg:py-24 border-t border-line">
+      <div className="w-[min(1200px,calc(100%-48px))] mx-auto grid lg:grid-cols-[0.85fr_1.15fr] gap-12 lg:gap-16 items-center">
+        <figure className="m-0 bg-white border-2 border-ink p-3 pb-4 -rotate-[1.5deg] shadow-[0_24px_48px_-24px_rgba(31,27,22,0.35)]">
+          <SafeImage
+            src={ABOUT_PORTRAIT_IMAGE}
+            alt="Portrait of Naznin Hasan Tithy"
+            className="w-full aspect-[4/4.4] object-cover"
+            fallbackTitle="Naznin Hasan Tithy"
+            fallbackSubtitle="Dhaka, Bangladesh"
+          />
+          <figcaption className="text-center text-sm text-ink-3 pt-2">
+            Naznin Hasan Tithy, Mirpur 11, Dhaka, Bangladesh
+          </figcaption>
+        </figure>
 
-        <div className="lg:col-span-7 flex flex-col gap-gutter-xl">
-          <div className="flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm uppercase tracking-widest text-accent-ink">
-              About Me
-            </span>
-            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background text-balance">
-              Get to Know Me
-            </h2>
+        <div>
+          <h2 className="font-display font-medium text-4xl leading-[1.12] m-0 mb-5">
+            Design with a marketer's eye
+          </h2>
+          <p className="text-ink-2 max-w-xl m-0 mb-4">
+            <strong className="text-ink font-semibold">
+              I'm a graphic designer and digital marketer
+            </strong>{' '}
+            who bridges visual craft with how people actually discover content online.
+            Whether it's a promotional poster, a social media campaign or a full Facebook
+            page system, I focus on clarity, balance and purposeful storytelling.
+          </p>
+          <p className="text-ink-2 max-w-xl m-0">
+            Off the design desk, I'm a third-year Honours student in{' '}
+            <strong className="text-ink font-semibold">Islamic History and Culture</strong>{' '}
+            — visual heritage and narrative context that deepens how I think about meaning,
+            symbolism and audience. I also gained project experience as a data annotator
+            on the Nimbus Project.
+          </p>
+          <div className="flex flex-wrap gap-2 mt-6" aria-label="Main design tools">
+            {TOOLS.map((tool) => (
+              <span
+                key={tool}
+                className="border border-line-strong rounded-tag px-3.5 py-1.5 text-sm font-medium bg-card text-ink-2"
+              >
+                {tool}
+              </span>
+            ))}
           </div>
-
-          <div className="flex flex-col gap-gutter-md max-w-prose">
-            <p className="font-body text-body-lg text-on-background text-pretty">
-              I am Naznin Hasan Tithy, a creative Graphic Designer and Digital Marketer passionate about visual communication, creative design, and digital platforms. I enjoy creating engaging visual content and helping businesses build a stronger online presence through creative ideas and digital strategies.
-            </p>
-            <p className="font-body text-body-md text-on-surface-muted text-pretty">
-              My work bridges thoughtful visual craft with how people actually discover and interact with content online. Whether I am composing a promotional poster, designing social media graphics, or managing a Facebook page, I focus on clarity, balance, and purposeful storytelling.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
-            <div className="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
-              <span className="material-symbols-outlined text-2xl text-accent-ink" aria-hidden="true">
-                palette
-              </span>
-              <h3 className="font-headline text-headline-sm text-on-surface">Creative Interests</h3>
-              <p className="font-body text-body-sm text-on-surface-muted text-pretty">
-                Editorial typography, expressive poster layouts, cohesive social media visuals, and digital platform growth.
-              </p>
-            </div>
-            <div className="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col gap-gutter-xs">
-              <span className="material-symbols-outlined text-2xl text-accent-ink" aria-hidden="true">
-                layers
-              </span>
-              <h3 className="font-headline text-headline-sm text-on-surface">Design Approach</h3>
-              <p className="font-body text-body-sm text-on-surface-muted text-pretty">
-                Start with clear communication goals, pair clean visual hierarchy with digital strategy, and refine every detail.
-              </p>
-            </div>
-          </div>
-
-          <article className="bg-surface border border-outline rounded-lg p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
-            <div className="flex flex-col gap-gutter-xs">
-              <span className="font-label text-label-sm uppercase text-accent-ink">
-                Educational Background
-              </span>
-              <h3 className="font-headline text-headline-md text-on-surface">
-                Chuadanga Government College
-              </h3>
-              <p className="font-body text-body-md text-on-surface-muted">
-                Honours in Islamic History and Culture
-              </p>
-            </div>
-            <span className="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-soft text-on-primary-soft shrink-0">
-              <span className="material-symbols-outlined text-2xl" aria-hidden="true">
-                school
-              </span>
-            </span>
-          </article>
         </div>
       </div>
     </section>

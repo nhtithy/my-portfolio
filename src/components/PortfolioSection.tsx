@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import {
   PORTFOLIO_FILTERS,
   PORTFOLIO_PROJECTS,
@@ -21,27 +22,19 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
         );
 
   return (
-    <section id="portfolio" className="py-section-lg border-b border-outline">
-      <div className="max-w-7xl mx-auto px-gutter-lg md:px-12 flex flex-col gap-gutter-xl">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
-          <div className="flex flex-col gap-gutter-sm">
-            <span className="font-label text-label-sm uppercase tracking-widest text-accent-ink">
-              Selected Works
-            </span>
-            <h2 className="font-display text-display-lg-mobile md:text-display-lg text-on-background">
-              Some Things I&apos;ve Created
-            </h2>
-          </div>
-          <p className="font-body text-body-sm text-on-surface-muted max-w-md text-pretty">
-            Editable sample portfolio pieces &amp; AI-generated demo concepts showcasing layout craft, visual hierarchy, and digital presentation.
+    <section id="work" className="py-16 lg:py-24 border-t border-line">
+      <div className="w-[min(1200px,calc(100%-48px))] mx-auto">
+        <div className="max-w-3xl mb-12">
+          <h2 className="font-display font-medium text-4xl leading-[1.12] m-0 mb-3">
+            Selected work
+          </h2>
+          <p className="text-ink-2 m-0 max-w-xl">
+            Real portfolio pieces — posters, flyers, social posts and brand collateral.
+            Select any piece for the full case study: objective, concept and process.
           </p>
         </div>
 
-        <div
-          className="flex flex-wrap items-center gap-gutter-sm"
-          role="group"
-          aria-label="Filter portfolio projects by category"
-        >
+        <div className="flex flex-wrap gap-2 mb-8" role="group" aria-label="Filter portfolio by category">
           {PORTFOLIO_FILTERS.map((filter) => {
             const isActive = activeFilter === filter.id;
             return (
@@ -50,10 +43,10 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
                 type="button"
                 aria-pressed={isActive}
                 onClick={() => setActiveFilter(filter.id)}
-                className={`inline-flex items-center px-gutter-md py-2 rounded-full border font-label text-label-md transition-colors duration-state-change whitespace-nowrap shrink-0 cursor-pointer ${
+                className={`px-4 py-2 rounded-tag border font-medium text-[15px] cursor-pointer transition-[background-color,border-color,color] duration-200 ${
                   isActive
-                    ? 'bg-primary text-on-primary border-primary'
-                    : 'bg-surface text-on-surface-muted border-outline hover:border-ink hover:text-on-surface'
+                    ? 'bg-ink border-ink text-bg'
+                    : 'bg-card border-line-strong text-ink-2 hover:bg-raised hover:text-ink'
                 }`}
               >
                 {filter.label}
@@ -62,53 +55,45 @@ export function PortfolioSection({ onSelectProject }: PortfolioSectionProps) {
           })}
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="bg-surface text-on-surface border border-outline rounded-xl overflow-hidden flex flex-col justify-between transition-transform duration-surface-enter hover:-translate-y-1 hover:border-primary group"
+              className="bg-card border border-line rounded-card overflow-hidden flex flex-col hover:border-line-strong transition-colors duration-200"
             >
-              <div>
+              <button
+                type="button"
+                onClick={() => onSelectProject(project)}
+                aria-label={`Open case study for ${project.title}`}
+                className="block w-full p-4 bg-raised aspect-[4/3] cursor-pointer border-0"
+              >
+                <SafeImage
+                  src={project.image}
+                  alt={`${project.title} preview`}
+                  className={`w-full h-full rounded-sm ${
+                    project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
+                  }`}
+                  fallbackTitle={project.title}
+                  fallbackSubtitle={project.category}
+                />
+              </button>
+              <div className="p-5 sm:p-6 flex flex-col gap-1 flex-1">
+                <p className="text-sm text-ink-3 m-0">{project.category}</p>
+                <h3 className="font-display font-medium text-[21px] leading-snug m-0">
+                  {project.title}
+                </h3>
+                <p className="text-ink-2 text-[15px] m-0 flex-1">
+                  {project.shortDescription}
+                </p>
                 <button
                   type="button"
                   onClick={() => onSelectProject(project)}
-                  aria-label={`Open case study for ${project.title}`}
-                  className="block w-full text-left overflow-hidden bg-surface-muted aspect-[4/3] border-b border-outline cursor-pointer focus-visible:outline-2 focus-visible:outline-primary"
+                  className="self-start inline-flex items-center gap-2 pt-2 bg-transparent border-0 p-0 font-semibold text-[15px] text-accent hover:text-accent-hover hover:underline underline-offset-4 cursor-pointer"
                 >
-                  <SafeImage
-                    src={project.image}
-                    alt={`${project.title} preview`}
-                    className={`w-full h-full transition-transform duration-surface-enter group-hover:scale-105 ${
-                      project.imageFit === 'contain' ? 'object-contain' : 'object-cover'
-                    }`}
-                    fallbackTitle={project.title}
-                    fallbackSubtitle={project.category}
-                  />
+                  View case study
+                  <ArrowUpRight size={18} strokeWidth={1.5} aria-hidden="true" />
                 </button>
-                <div className="p-gutter-lg flex flex-col gap-gutter-xs">
-                  <span className="font-label text-label-sm uppercase text-accent-ink">
-                    {project.badgeLabel ?? `Demo Concept · ${project.category}`}
-                  </span>
-                  <h3 className="font-headline text-headline-md text-on-surface">
-                    {project.title}
-                  </h3>
-                  <p className="font-body text-body-sm text-on-surface-muted text-pretty pt-gutter-xs">
-                    {project.shortDescription}
-                  </p>
-                </div>
               </div>
-              <footer className="px-gutter-lg pb-gutter-lg pt-gutter-sm border-t border-outline flex items-center justify-between">
-                <button
-                  type="button"
-                  onClick={() => onSelectProject(project)}
-                  className="inline-flex items-center gap-gutter-xs font-label text-label-lg text-accent-ink hover:text-on-primary-soft focus-visible:outline-2 focus-visible:outline-primary rounded-sm cursor-pointer whitespace-nowrap shrink-0"
-                >
-                  <span>View Project</span>
-                  <span className="material-symbols-outlined text-base" aria-hidden="true">
-                    arrow_outward
-                  </span>
-                </button>
-              </footer>
             </article>
           ))}
         </div>

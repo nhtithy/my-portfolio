@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Palette } from 'lucide-react';
 
 interface SafeImageProps {
   src: string;
@@ -12,8 +13,8 @@ export function SafeImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Visual Preview',
-  fallbackSubtitle = 'Creative Composition',
+  fallbackTitle = 'Visual preview',
+  fallbackSubtitle = 'Creative composition',
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -22,13 +23,11 @@ export function SafeImage({
       <div
         role="img"
         aria-label={alt}
-        className={`w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-primary-soft via-surface-muted to-background border border-outline ${className}`}
+        className={`w-full h-full flex flex-col items-center justify-center p-6 text-center bg-raised ${className}`}
       >
-        <span className="material-symbols-outlined text-3xl text-accent-ink mb-2" aria-hidden="true">
-          palette
-        </span>
-        <span className="font-headline text-headline-sm text-on-surface">{fallbackTitle}</span>
-        <span className="font-label text-label-sm text-on-surface-muted mt-1">{fallbackSubtitle}</span>
+        <Palette size={28} strokeWidth={1.5} className="text-ink-3 mb-2" aria-hidden="true" />
+        <span className="font-display font-medium text-xl text-ink">{fallbackTitle}</span>
+        <span className="text-sm text-ink-3 mt-1">{fallbackSubtitle}</span>
       </div>
     );
   }
