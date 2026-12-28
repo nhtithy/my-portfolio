@@ -35,7 +35,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         if (e.target === dialogRef.current) dialogRef.current?.close();
       }}
       aria-labelledby="modal-project-title"
-      className="relative border border-line-strong rounded-panel p-0 bg-card text-ink w-[min(920px,calc(100%-32px))] shadow-[0_32px_80px_-24px_rgba(31,27,22,0.45)] backdrop:bg-[rgba(18,17,15,0.66)]"
+      className="m-auto max-h-[calc(100dvh-32px)] border border-line-strong rounded-panel p-0 bg-card text-ink w-[min(920px,calc(100%-32px))] shadow-[0_32px_80px_-24px_rgba(31,27,22,0.45)] backdrop:bg-[rgba(18,17,15,0.66)]"
     >
       <button
         ref={closeRef}
@@ -58,7 +58,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             fallbackSubtitle={project.category}
           />
         </div>
-        <div className="p-8 md:p-9 max-h-[80vh] overflow-auto">
+        <div className="p-8 md:p-9 max-h-[calc(100dvh-64px)] overflow-auto">
           <p className="text-sm text-ink-3 m-0">{project.category}</p>
           <h3
             id="modal-project-title"
